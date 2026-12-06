@@ -6,12 +6,6 @@
 
 type Kind = 'lang';
 
-const reduceQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-export function prefersReducedMotion(): boolean {
-  return reduceQuery?.matches ?? false;
-}
-
 interface ViewTransitionLike {
   ready: Promise<void>;
   finished: Promise<void>;

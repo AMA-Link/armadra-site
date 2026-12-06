@@ -2,7 +2,7 @@
  * 代码块复制（ui/CodeBlock）。只复制当前可见的那一份（区域切换后隐藏的不复制），
  * 成功后按钮短暂显示「已复制」；剪贴板不可用时选中文本，便于手动复制。
  */
-import { S, t } from '../i18n';
+import { COPY_STRINGS, t } from '../i18n';
 
 let installed = false;
 
@@ -35,18 +35,18 @@ export function initCopy(): void {
     try {
       await navigator.clipboard.writeText(text);
       btn.classList.add('is-copied');
-      btn.setAttribute('aria-label', t(S.copy.done));
+      btn.setAttribute('aria-label', t(COPY_STRINGS.done));
       window.clearTimeout(timers.get(btn));
       timers.set(
         btn,
         window.setTimeout(() => {
           btn.classList.remove('is-copied');
-          btn.setAttribute('aria-label', t(S.copy.aria));
+          btn.setAttribute('aria-label', t(COPY_STRINGS.aria));
         }, 1600),
       );
     } catch {
       selectText(pre);
-      btn.setAttribute('aria-label', t(S.copy.failed));
+      btn.setAttribute('aria-label', t(COPY_STRINGS.failed));
     }
   });
 }

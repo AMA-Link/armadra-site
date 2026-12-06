@@ -241,8 +241,6 @@
   color: var(--muted-foreground);
   white-space: nowrap;
 }
-.prose td + td,
-.prose th + th { border-left: 0; }
 .prose tbody tr + tr td { border-top: 1px solid var(--border); }
 .prose td code { font-size: var(--text-meta); }
 .prose :is(th, td)[align='right'],

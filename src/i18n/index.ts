@@ -1,6 +1,6 @@
 import type { Bi, Lang } from '../lib/types';
 
-export { S } from './strings';
+export { S, COPY_STRINGS, THEME_TOGGLE_STRINGS } from './strings';
 
 /** 未指定语言时：浏览器读 html[data-lang]，构建期默认中文 */
 function resolveLang(lang?: Lang): Lang {

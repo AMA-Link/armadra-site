@@ -3,7 +3,7 @@
  * 1. 代码块外包一层 .code[data-code]，右上放复制按钮（「复制」与「已复制」叠放，由 scripts/copy.ts 切换）；
  * 2. h2–h4 末尾加锚点 #（悬停出现，键盘不进入；标题自身带 id，可直接复制地址）。
  */
-import { S } from '../i18n';
+import { COPY_STRINGS } from '../i18n';
 
 function bi(tag: string, cls: string, zh: string, en: string): HTMLElement {
   const wrap = document.createElement(tag);
@@ -30,12 +30,15 @@ export function enhanceProse(root: ParentNode = document): void {
     btn.type = 'button';
     btn.className = 'code__copy';
     btn.dataset.copy = '';
-    btn.setAttribute('aria-label', S.copy.aria.zh);
-    btn.dataset.ariaZh = S.copy.aria.zh;
-    btn.dataset.ariaEn = S.copy.aria.en;
+    btn.setAttribute('aria-label', COPY_STRINGS.aria.zh);
+    btn.dataset.ariaZh = COPY_STRINGS.aria.zh;
+    btn.dataset.ariaEn = COPY_STRINGS.aria.en;
     const swap = document.createElement('span');
     swap.className = 'code__swap';
-    swap.append(bi('span', 'code__idle', S.copy.idle.zh, S.copy.idle.en), bi('span', 'code__done', S.copy.done.zh, S.copy.done.en));
+    swap.append(
+      bi('span', 'code__idle', COPY_STRINGS.idle.zh, COPY_STRINGS.idle.en),
+      bi('span', 'code__done', COPY_STRINGS.done.zh, COPY_STRINGS.done.en),
+    );
     btn.append(swap);
     box.append(pre, btn);
   });

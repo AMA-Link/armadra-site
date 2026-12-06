@@ -2,24 +2,48 @@
 /**
  * 圆形网格纸插画：正圆、1px 描边，底是 40px 网格纸，内容是录屏里裁出的真实截图（灰度）。
  * 深色主题用「变亮」混合让网格透出暗部；浅色主题把截图反相并用「变暗」混合。
- * 素材由 scripts/record/circles.mjs 生成，放在 public/media/circles/。
+ * 素材由 scripts/record/circles.mjs 生成，放在 src/assets/media/circles/，构建时经 Astro Image 输出响应式 WebP。
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { Bi } from '../../lib/types';
+import canvasImg from '../../assets/media/circles/canvas.jpg';
+import cliImg from '../../assets/media/circles/cli.jpg';
+import cornerImg from '../../assets/media/circles/corner.jpg';
+import diffImg from '../../assets/media/circles/diff.jpg';
+import leadImg from '../../assets/media/circles/lead.jpg';
+import linkImg from '../../assets/media/circles/link.jpg';
+import messageImg from '../../assets/media/circles/message.jpg';
+
+const IMAGES = {
+  canvas: canvasImg,
+  cli: cliImg,
+  corner: cornerImg,
+  diff: diffImg,
+  lead: leadImg,
+  link: linkImg,
+  message: messageImg,
+} satisfies Record<string, ImageMetadata>;
+
+type CircleImage = keyof typeof IMAGES;
 
 interface Props {
-  image: string;
+  image: CircleImage;
   alt: Bi;
   /** 滚动揭示（首页只播一次） */
   reveal?: boolean;
 }
 const { image, alt, reveal = true } = Astro.props;
+const src = IMAGES[image];
 ---
 
 <figure class="circle" data-reveal={reveal ? '' : undefined}>
-  <img
-    src={`/media/circles/${image}.jpg`}
-    width="720"
-    height="720"
+  <Image
+    src={src}
+    format="webp"
+    widths={[360, 720]}
+    sizes="(max-width: 640px) 300px, 360px"
+    quality={80}
     loading="lazy"
     decoding="async"
     alt={alt.zh}

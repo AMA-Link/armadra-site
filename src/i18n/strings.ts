@@ -1,3 +1,16 @@
+/** 客户端脚本按需引用的最小文案子集，避免把整份 S 打包进浏览器 JS */
+export const COPY_STRINGS = {
+  idle: { zh: '复制', en: 'Copy' },
+  done: { zh: '已复制', en: 'Copied' },
+  aria: { zh: '复制代码', en: 'Copy code' },
+  failed: { zh: '复制失败，请手动选择', en: 'Copy failed; select manually' },
+} as const;
+
+export const THEME_TOGGLE_STRINGS = {
+  toLight: { zh: '切换为浅色', en: 'Switch to light theme' },
+  toDark: { zh: '切换为深色', en: 'Switch to dark theme' },
+} as const;
+
 /** 界面文案：叶子为 { zh, en }，两种语言同步维护。 */
 export const S = {
   nav: {
@@ -11,12 +24,7 @@ export const S = {
     dockAria: { zh: '快速导航', en: 'Quick navigation' },
   },
   skip: { zh: '跳到主内容', en: 'Skip to content' },
-  copy: {
-    idle: { zh: '复制', en: 'Copy' },
-    done: { zh: '已复制', en: 'Copied' },
-    aria: { zh: '复制代码', en: 'Copy code' },
-    failed: { zh: '复制失败，请手动选择', en: 'Copy failed; select manually' },
-  },
+  copy: COPY_STRINGS,
   lang: {
     label: { zh: 'EN', en: '中' },
     toEn: { zh: '切换到英文', en: 'Switch to English' },
@@ -26,8 +34,8 @@ export const S = {
     en: { zh: '英文', en: 'English' },
   },
   theme: {
-    toLight: { zh: '切换为浅色', en: 'Switch to light theme' },
-    toDark: { zh: '切换为深色', en: 'Switch to dark theme' },
+    toLight: THEME_TOGGLE_STRINGS.toLight,
+    toDark: THEME_TOGGLE_STRINGS.toDark,
     row: { zh: '主题', en: 'Theme' },
     dark: { zh: '深色', en: 'Dark' },
     light: { zh: '浅色', en: 'Light' },

@@ -4,9 +4,11 @@
  * 容器需 position: relative（指示器按 offsetLeft / offsetTop 定位）。位置用 transform，尺寸直接设置。
  */
 function init(root: HTMLElement): void {
+  if (root.dataset.indicatorReady) return;
   const ind = root.querySelector<HTMLElement>('[data-indicator]');
   const sel = root.dataset.item;
   if (!ind || !sel) return;
+  root.dataset.indicatorReady = '1';
   const axis = root.dataset.axis === 'y' ? 'y' : 'x';
   const items = [...root.querySelectorAll<HTMLElement>(sel)];
   const current = () => items.find((i) => i.hasAttribute('aria-current')) ?? null;

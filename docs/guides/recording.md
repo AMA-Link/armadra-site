@@ -1,6 +1,6 @@
 # 录屏指南
 
-首页的软件画面是一段真实 Armadra 的录屏（现为 `public/media/armadra-demo-tree.webm` 与 poster `armadra-demo-tree.jpg`）。资源缓存一天，换片时换文件名并改 `src/pages/index.astro` 的 `DEMO`。不剪辑出软件做不到的行为：画面里的 Claude Code 与 Codex 是真实 CLI，真实地改代码、跑测试、经画布协作。
+首页的软件画面是一段真实 Armadra 的录屏（现为 `public/media/armadra-demo-tree.webm` ，poster 是 `src/assets/media/armadra-demo-tree.jpg`，构建时转成 WebP）。录屏缓存一天，换片时换文件名并改 `src/pages/index.astro` 的 `DEMO`。不剪辑出软件做不到的行为：画面里的 Claude Code 与 Codex 是真实 CLI，真实地改代码、跑测试、经画布协作。
 
 ## 录了什么
 
@@ -45,5 +45,5 @@ sips -Z 1920 -s formatOptions 80 /tmp/armadra-demo-poster-full.jpg --out public/
 node scripts/record/circles.mjs            # 默认读 public/media/armadra-demo-tree.webm
 ```
 
-`scripts/record/circles.mjs` 按固定的取帧时间与裁切框抽帧、转灰度，输出到 `public/media/circles/*.jpg`（720×720）；圆形裁切、网格纸底与浅色主题反相由 `CircleFigure.astro` 的 CSS 完成。换录屏后重跑，并检查每张的裁切框仍落在对应的界面区域上。
+`scripts/record/circles.mjs` 按固定的取帧时间与裁切框抽帧、转灰度，输出到 `src/assets/media/circles/*.jpg`（720×720，构建时经 Astro Image 转成响应式 WebP）；圆形裁切、网格纸底与浅色主题反相由 `CircleFigure.astro` 的 CSS 完成。换录屏后重跑，并检查每张的裁切框仍落在对应的界面区域上。
 

@@ -1,5 +1,5 @@
 import type { Scheme } from '../lib/types';
-import { S, t } from '../i18n';
+import { THEME_TOGGLE_STRINGS, t } from '../i18n';
 
 const KEY = 'armadra-site.scheme';
 const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -51,7 +51,7 @@ export function setScheme(s: Scheme | 'toggle' | 'system'): void {
 
 /** 切换按钮的 aria-label 与浏览器 theme-color 随主题和语言同步 */
 export function syncThemeUi(): void {
-  const label = t(currentScheme() === 'dark' ? S.theme.toLight : S.theme.toDark);
+  const label = t(currentScheme() === 'dark' ? THEME_TOGGLE_STRINGS.toLight : THEME_TOGGLE_STRINGS.toDark);
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', label));
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
