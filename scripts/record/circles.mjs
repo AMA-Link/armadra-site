@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 首页圆形插画：从首页录屏里抽帧、裁成正方形、转灰度，输出到 public/media/circles/。
+ * 首页圆形插画：从首页录屏里抽帧、裁成正方形、转灰度，输出到 src/assets/media/circles/。
  * 画面全部来自真实录屏，不加任何绘制内容。圆形裁切与浅色主题反相由 CSS 完成。
  *
  * 用法：node scripts/record/circles.mjs [录屏路径]
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const src = process.argv[2] ?? path.join(root, 'public/media/armadra-demo-tree.webm');
-const out = path.join(root, 'public/media/circles');
+const out = path.join(root, 'src/assets/media/circles');
 const cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
 const dir = fs.readdirSync(cache).find((d) => d.startsWith('ffmpeg-'));
 if (!dir) throw new Error('找不到 Playwright 的 ffmpeg，先运行一次 playwright install ffmpeg');

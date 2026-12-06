@@ -3,6 +3,7 @@
  * 首页：单列 1088，分区之间是两端渐隐的发丝线。顺序：首屏、软件画面、协作示例、
  * 核心能力、支持的工具、部署与数据、常见问题、开始使用与联系。设计见 DESIGN.md「首页」。
  */
+import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopNav from '../components/home/TopNav.astro';
 import Hero from '../components/home/Hero.astro';
@@ -14,17 +15,20 @@ import Footer from '../components/common/Footer.astro';
 import SectionFrame from '../components/common/SectionFrame.astro';
 import T from '../components/common/T.astro';
 import Icon from '../components/common/Icon.astro';
+import demoPosterAsset from '../assets/media/armadra-demo-tree.jpg';
 import { H } from '../i18n/home';
 import { S, fmtBi } from '../i18n';
 import { RELEASE } from '../data/release';
 import { RELEASES_URL } from '../lib/nav';
 
 const version = fmtBi(H.start.text, { v: RELEASE.version });
+const demoPoster = await getImage({ src: demoPosterAsset, format: 'webp', width: 1920, quality: 80 });
 /** 录屏资源（public/media/），换片时改这里 */
-const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: '/media/armadra-demo-tree.jpg', width: 1920, height: 1200 };
+const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: demoPoster.src, width: 1920, height: 1200 };
 ---
 
 <BaseLayout page="home" title={H.docTitle.zh} titleEn={H.docTitle.en}>
+  <link slot="head" rel="preload" as="image" href={DEMO.poster} type="image/webp" fetchpriority="high" />
   <TopNav page="home" />
   <main id="main" class="container home">
     <Hero />
@@ -36,11 +40,10 @@ const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: '/media/armadra-de
         <video
           class="demo__video"
           data-demo
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           width={DEMO.width}
           height={DEMO.height}
           poster={DEMO.poster}
@@ -48,7 +51,7 @@ const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: '/media/armadra-de
           data-aria-zh={H.demo.zh}
           data-aria-en={H.demo.en}
         >
-          <source src={DEMO.webm} type="video/webm" />
+          <source data-src={DEMO.webm} type="video/webm" />
         </video>
       </div>
     </SectionFrame>
@@ -136,20 +139,54 @@ const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: '/media/armadra-de
 </BaseLayout>
 
 <script>
-  // 偏好减少动效时不自动播放，停在 poster 上；点一下仍可播放
+  // 视口内延迟加载并播放录屏，离屏暂停；偏好减少动效时不自动播放，停在 poster 上，点一下仍可播放
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll<HTMLVideoElement>('[data-demo]').forEach((video) => {
-    const apply = () => {
+    let attached = false;
+    let inView = !('IntersectionObserver' in window);
+
+    const attach = () => {
+      if (attached) return;
+      let changed = false;
+      video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((source) => {
+        if (!source.dataset.src) return;
+        source.src = source.dataset.src;
+        delete source.dataset.src;
+        changed = true;
+      });
+      if (changed) video.load();
+      attached = true;
+    };
+
+    const sync = () => {
       if (reduce.matches) {
         video.pause();
         video.controls = true;
-      } else {
-        video.controls = false;
+        if (inView) attach();
+        return;
+      }
+      video.controls = false;
+      if (inView) {
+        attach();
         void video.play().catch(() => {});
+      } else {
+        video.pause();
       }
     };
-    apply();
-    reduce.addEventListener('change', apply);
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          sync();
+        },
+        { rootMargin: '200px' },
+      );
+      io.observe(video);
+    }
+
+    sync();
+    reduce.addEventListener('change', sync);
   });
 </script>
 

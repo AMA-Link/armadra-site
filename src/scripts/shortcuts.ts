@@ -1,7 +1,7 @@
 /** 全站单键快捷键：导航键见 lib/nav.ts */
-import { NAV } from '../lib/nav';
+import { NAV_ROUTES } from '../lib/nav';
 
-const ROUTES: Record<string, string> = Object.fromEntries(NAV.map((n) => [n.key.toLowerCase(), n.href]));
+const ROUTES: Record<string, string> = Object.fromEntries(NAV_ROUTES.map((n) => [n.key.toLowerCase(), n.href]));
 
 function isEditable(el: Element | null): boolean {
   if (!(el instanceof HTMLElement)) return false;

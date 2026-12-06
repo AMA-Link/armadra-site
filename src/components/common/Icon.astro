@@ -60,12 +60,5 @@ const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hid
   stroke-width={1.5 * (24 / size)}
   stroke-linecap={name === 'github' ? 'round' : 'square'}
   stroke-linejoin={name === 'github' ? 'round' : 'miter'}
-  focusable="false"
   {...a11y}
->
-  {PATHS[name].map((d) => <path d={d} />)}
-</svg>
-
-<style>
-  .icon { flex: none; }
-</style>
+><path d={PATHS[name].join('')} /></svg>

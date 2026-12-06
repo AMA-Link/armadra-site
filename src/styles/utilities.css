@@ -56,6 +56,8 @@
   display: none;
 }
 
+.icon { flex: none; }
+
 /* 列表行：「一行一条」的骨架，行高 36；列布局由各组件定义 */
 .list-row {
   display: grid;
@@ -67,7 +69,6 @@
   font: 400 var(--text-body) / var(--lh-body) var(--font-ui);
   transition: background-color var(--dur-fast) var(--ease-color);
 }
-.list-row[hidden] { display: none; }
 .list-row:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
   .list-row:hover { background: var(--hover); }
@@ -109,26 +110,18 @@
   :is(.btn-primary, .btn-ghost):hover:active { scale: var(--press-scale); }
 }
 
-/* 文字链接：13px 500，悬停变品牌文字色并出现点状下划线 */
-.link {
-  font-weight: 500;
-  text-decoration: underline dotted transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: color var(--dur-instant) var(--ease-color), text-decoration-color var(--dur-instant) var(--ease-color);
-}
-@media (hover: hover) and (pointer: fine) {
-  .link:hover { color: var(--brand-text); text-decoration-color: currentColor; }
-}
-/* 次要链接：次要色，悬停同上 */
+/* 文字链接（.link 13px 500；.link-quiet 次要色）：悬停变品牌文字色并出现点状下划线 */
+.link,
 .link-quiet {
-  color: var(--muted-foreground);
   text-decoration: underline dotted transparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color var(--dur-instant) var(--ease-color), text-decoration-color var(--dur-instant) var(--ease-color);
 }
+.link { font-weight: 500; }
+.link-quiet { color: var(--muted-foreground); }
 @media (hover: hover) and (pointer: fine) {
+  .link:hover,
   .link-quiet:hover { color: var(--brand-text); text-decoration-color: currentColor; }
 }
 

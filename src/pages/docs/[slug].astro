@@ -123,7 +123,6 @@ const group = groupLabel(pair.group);
 </BaseLayout>
 
 <script>
-  import { initIndicators } from '../../scripts/indicator';
   import { enhanceProse } from '../../scripts/docs-enhance';
 
   enhanceProse();
@@ -140,7 +139,6 @@ const group = groupLabel(pair.group);
   // 本页目录跟随滚动：标题越过吸顶线时重算当前项，指示器随之平移
   const toc = [...document.querySelectorAll<HTMLElement>('[data-toc]')];
   if (toc.length) {
-    initIndicators();
     const line = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) + 24;
     const headings = [...document.querySelectorAll<HTMLElement>('.docs__article .prose :is(h2, h3)[id]')];
     const recompute = () => {

@@ -42,11 +42,6 @@ const variants: [Region | null, string][] =
   </button>
 </div>
 
-<script>
-  import { initCopy } from '../../scripts/copy';
-  initCopy();
-</script>
-
 <style>
   .code {
     position: relative;
@@ -114,7 +109,6 @@ const variants: [Region | null, string][] =
   @media (prefers-reduced-motion: reduce) {
     .code__idle,
     .code__done { filter: none; transition: opacity var(--dur-fast) linear; }
-    .code__done { filter: none; }
     .code__copy.is-copied .code__idle { filter: none; }
   }
 </style>
