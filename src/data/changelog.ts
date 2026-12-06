@@ -13,6 +13,19 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.26.0',
+    date: '2026-12-06',
+    title: { zh: '派出去的 Agent 会提问了，投递没送达也会告诉你', en: 'Dispatched agents can ask questions, and you hear about deliveries that never landed' },
+    items: [
+      { zh: '派出去的 Agent 第一次收到任务时会带上一段标准说明：谁派的活、亲自完成、怎么回报；卡住时可以用 canvas ask 向派活的 Agent 提问，对方回答后自动唤醒继续', en: 'A dispatched agent gets a standard brief with its first task: who assigned it, to do the work itself, and how to report back; when stuck it can ask the assigning agent with canvas ask, and the answer wakes it up to continue' },
+      { zh: '等待下级时能看到它是怎么结束的：正常回报、没回报、出错、进程退出或连接丢失，出错时会提示可以重试一次', en: 'When waiting on a sub-agent you can see how it ended: reported, no report, error, process exited or connection lost, with a hint to retry once after an error' },
+      { zh: '消息投递后会确认对方真的开始处理；一段时间内没有开始，发送方会收到「未确认提交」的回执', en: 'After a message is delivered, Armadra checks that the target actually started working on it; if it does not start in time, the sender gets an "unconfirmed submit" receipt' },
+      { zh: '会话页里终端驱动的会话直接显示终端画面，可切到会话内容查看时间线；终端里按 Esc 不再关掉会话页', en: 'Terminal-driven sessions show their live terminal on the session page, with a switch to the session content timeline; pressing Esc in the terminal no longer closes the page' },
+      { zh: 'Agent 技能说明拆成精简的主文件和按需查阅的参考，占用的上下文更少', en: 'The agent skill is split into a shorter main file and references read on demand, so it takes up less context' },
+      { zh: '随包的 ama 升到 0.26.0：外部 Agent 也带标准说明，子任务可以向主 Agent 提问，并标明结束原因', en: 'The bundled ama moves to 0.26.0: external agents get the standard brief too, sub-tasks can ask the main agent questions, and each end is labelled with its reason' },
+    ],
+  },
+  {
     version: '0.25.1',
     date: '2026-11-27',
     title: { zh: '修复老画布的格式提示，会话页与画布不再互相打架', en: 'Older canvases open again, and the session page and canvas stop getting in each other\'s way' },
