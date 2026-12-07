@@ -62,6 +62,9 @@ jobs:
       - name: 站内链接
         if: env.HAS_TOKEN == 'true'
         run: pnpm check:links
+      - name: 构建产物与性能契约
+        if: env.HAS_TOKEN == 'true'
+        run: pnpm check:dist
       - name: 发布到 Cloudflare
         if: env.HAS_TOKEN == 'true'
         run: pnpm exec wrangler deploy

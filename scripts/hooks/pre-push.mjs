@@ -7,7 +7,7 @@
  * - 只改了仓库内部文档与治理文件（顶层 `docs/**`、Issue/PR 模板、CONTRIBUTING、
  *   SECURITY、AGENTS/CLAUDE/DESIGN/PRODUCT/README，不含站点文档 `src/content/docs/**`）：
  *   只跑轻量钩子自测（`node --test scripts/hooks/*.test.mjs`），跳过构建。
- * - 其余改动（或基线不可达）：依次跑 `pnpm check`、`pnpm build`、`pnpm check:links`。
+ * - 其余改动（或基线不可达）：依次跑 `pnpm check`、`pnpm build`、`pnpm check:links`、`pnpm check:dist`。
  *
  * 失败就拦下推送（退出码 1）。临时跳过：`git push --no-verify`，或
  * `ARMADRA_SKIP_PREPUSH=1`（全部）/ `ARMADRA_SKIP_PREPUSH=check:links`（指定步骤）。
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const ZERO = /^0+$/;
-const STEPS = ['check', 'build', 'check:links'];
+const STEPS = ['check', 'build', 'check:links', 'check:dist'];
 
 const NON_SITE_EXACT = new Set([
   '.github/PULL_REQUEST_TEMPLATE.md',
@@ -155,7 +155,7 @@ export async function main(argv, input, { cwd = ROOT } = {}) {
     console.error('pre-push：没装依赖，先 pnpm install（或 git push --no-verify 跳过检查）');
     return 1;
   }
-  console.log('pre-push：与 CI 相同的 check、build、check:links');
+  console.log('pre-push：与 CI 相同的 check、build、check:links、check:dist');
   for (const id of STEPS) {
     if (skipped.has(id)) {
       console.log(`  skip ${id}`);
