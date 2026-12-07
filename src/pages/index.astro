@@ -24,7 +24,13 @@ import { RELEASES_URL } from '../lib/nav';
 const version = fmtBi(H.start.text, { v: RELEASE.version });
 const demoPoster = await getImage({ src: demoPosterAsset, format: 'webp', width: 1920, quality: 80 });
 /** 录屏资源（public/media/），换片时改这里 */
-const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: demoPoster.src, width: 1920, height: 1200 };
+const DEMO = {
+  webm: '/media/armadra-demo-tree.webm',
+  mp4: '/media/armadra-demo-tree.mp4',
+  poster: demoPoster.src,
+  width: 1920,
+  height: 1200,
+};
 ---
 
 <BaseLayout page="home" title={H.docTitle.zh} titleEn={H.docTitle.en}>
@@ -52,6 +58,7 @@ const DEMO = { webm: '/media/armadra-demo-tree.webm', poster: demoPoster.src, wi
           data-aria-en={H.demo.en}
         >
           <source data-src={DEMO.webm} type="video/webm" />
+          <source data-src={DEMO.mp4} type="video/mp4" />
         </video>
       </div>
     </SectionFrame>

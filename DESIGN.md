@@ -80,7 +80,7 @@
 - **分区顺序**：首屏（元信息行 + `--text-hero` 标题 + 摘要 + 「下载 Armadra」「快速上手」+ 获取方式分段控件与命令）→ 软件录屏 → 协作示例 → 核心能力 → 支持的工具（一张表）→ 部署与数据 → 常见问题 → 开始使用 → 联系。
 - **条目**：两栏交替，左文右图；文字栈是等宽元信息 → `--text-display` 标题 → `--text-lede` 摘要 → 「阅读文档」13px 500 链接。窄屏单列，插画 ≤ 300 居中在文字下方。
 - **圆形插画**：正圆、`aspect-ratio: 1`、1px `--border-strong` 描边，底是 40px 网格纸；内容是录屏里抽出并裁切的真实截图（`src/assets/media/circles/`，构建时输出 WebP，灰度；浅色主题用 CSS 反相），不画营销插图。
-- **软件画面**：一段真实 Armadra 的录屏（WebM，循环、静音、自动播放），整列宽的 `.card`（`--shadow-node`）；减少动效时停在 poster 并显示播放控件。录制方法见 `docs/guides/recording.md`。
+- **软件画面**：一段真实 Armadra 的录屏（WebM / MP4，循环、静音、自动播放），整列宽的 `.card`（`--shadow-node`）；减少动效时停在 poster 并显示播放控件。录制方法见 `docs/guides/recording.md`。
 
 ## Do's and Don'ts
 
