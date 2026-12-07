@@ -4,6 +4,7 @@
  * - `astro check`（内容集合同步与 TypeScript / Astro 严格类型检查）
  * - `scripts/check-design.mjs`（设计 token 约束检查）
  * - `scripts/check-contrast.mjs`（深浅主题对比度检查）
+ * - `node --test scripts/*.test.mjs`（构建脚本与产物契约单元测试）
  * - `node --test scripts/hooks/*.test.mjs`（Git 钩子自测）
  *
  * 任一步骤失败时完整打印其 stdout / stderr 并返回非零退出码。
@@ -15,20 +16,26 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
-const hookTests = readdirSync(join(ROOT, 'scripts/hooks'))
-  .filter((name) => name.endsWith('.test.mjs'))
-  .sort()
-  .map((name) => join(ROOT, 'scripts/hooks', name));
-
-if (hookTests.length === 0) {
-  console.error('scripts/hooks 下未找到 *.test.mjs 用例文件');
-  process.exit(1);
+function discoverTests(relDir) {
+  const files = readdirSync(join(ROOT, relDir))
+    .filter((name) => name.endsWith('.test.mjs'))
+    .sort()
+    .map((name) => join(ROOT, relDir, name));
+  if (files.length === 0) {
+    console.error(`${relDir} 下未找到 *.test.mjs 用例文件`);
+    process.exit(1);
+  }
+  return files;
 }
+
+const scriptTests = discoverTests('scripts');
+const hookTests = discoverTests('scripts/hooks');
 
 const STEPS = [
   { name: 'astro check', args: [join(ROOT, 'node_modules/astro/bin/astro.mjs'), 'check'] },
   { name: 'check:design', args: [join(ROOT, 'scripts/check-design.mjs')] },
   { name: 'check:contrast', args: [join(ROOT, 'scripts/check-contrast.mjs')] },
+  { name: 'scripts:test', args: ['--test', ...scriptTests] },
   { name: 'hooks:test', args: ['--test', ...hookTests] },
 ];
 

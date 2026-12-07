@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const DEFAULT_DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -20,30 +20,38 @@ function walk(dir, out = []) {
   return out;
 }
 
-const hashes = new Set();
-for (const file of walk(dist)) {
-  const html = fs.readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
-    if (/type="application\/(ld\+)?json"/.test(m[1]) || !m[2].trim()) continue;
-    hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2]).digest('base64')}'`);
+/** 扫描构建产物中的所有 HTML，计算内联可执行脚本的 sha256 哈希集合（已排序）。 */
+export function collectInlineScriptHashes(distDir = DEFAULT_DIST) {
+  const hashes = new Set();
+  for (const file of walk(distDir)) {
+    const html = fs.readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/type="application\/(ld\+)?json"/.test(m[1]) || !m[2].trim()) continue;
+      hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2]).digest('base64')}'`);
+    }
   }
+  return [...hashes].sort();
 }
 
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' ${[...hashes].sort().join(' ')}`,
-  // 演示画布与布局脚本会写元素的 style 属性
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "base-uri 'self'",
-  "form-action 'none'",
-  'upgrade-insecure-requests',
-].join('; ');
+/** 根据内联脚本哈希生成 Cloudflare 静态资源 `_headers` 内容。 */
+export function buildHeaders(hashes) {
+  const sortedHashes = [...new Set(hashes)].sort();
+  const scriptSrc = sortedHashes.length > 0 ? `script-src 'self' ${sortedHashes.join(' ')}` : "script-src 'self'";
+  const csp = [
+    "default-src 'self'",
+    scriptSrc,
+    // 演示画布与布局脚本会写元素的 style 属性
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ');
 
-const headers = `/*
+  return `/*
   Content-Security-Policy: ${csp}
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -72,6 +80,27 @@ const headers = `/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 `;
+}
 
-fs.writeFileSync(path.join(dist, '_headers'), headers);
-console.log(`已写入 dist/_headers（${hashes.size} 个内联脚本哈希）`);
+/** 生成并写入 `<distDir>/_headers`。 */
+export function writeHeaders(distDir = DEFAULT_DIST) {
+  const hashes = collectInlineScriptHashes(distDir);
+  const headers = buildHeaders(hashes);
+  const outputPath = path.join(distDir, '_headers');
+  fs.writeFileSync(outputPath, headers);
+  return { hashes, headers, outputPath };
+}
+
+function isDirectRun() {
+  if (!process.argv[1]) return false;
+  const selfPath = fileURLToPath(import.meta.url);
+  const entryPath = path.resolve(process.argv[1]);
+  return process.platform === 'win32'
+    ? selfPath.toLowerCase() === entryPath.toLowerCase()
+    : selfPath === entryPath;
+}
+
+if (isDirectRun()) {
+  const { hashes } = writeHeaders();
+  console.log(`已写入 dist/_headers（${hashes.length} 个内联脚本哈希）`);
+}

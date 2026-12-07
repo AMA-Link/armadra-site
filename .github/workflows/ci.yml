@@ -111,6 +111,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://armadra.com' }}
       - name: 站内链接
         run: pnpm check:links
+      - name: 构建产物与性能契约
+        run: pnpm check:dist
       - name: 上传构建产物
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
         uses: actions/upload-artifact@v4
