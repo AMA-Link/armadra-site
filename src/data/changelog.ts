@@ -13,6 +13,19 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.26.1',
+    date: '2026-12-08',
+    title: { zh: '更轻更快：安装包变小，启动和空闲都更省', en: 'Lighter and faster: smaller downloads, leaner startup and idle' },
+    items: [
+      { zh: '桌面界面的代码量约减半，首屏只加载用得到的部分，打开画布更快', en: 'The desktop interface code is roughly halved and first load fetches only what it needs, so boards open faster' },
+      { zh: '空闲时不再定时唤醒，后台的 CPU 与内存占用更低；服务器启动内存也明显下降', en: 'Nothing wakes up on a timer while idle, lowering background CPU and memory; the server also starts with noticeably less memory' },
+      { zh: '画布缩放与终端渲染更顺', en: 'Smoother canvas zooming and terminal rendering' },
+      { zh: '修复一批依赖安全告警', en: 'A batch of dependency security alerts is fixed' },
+      { zh: '服务器的 upgrade 命令可以直接用构建出的 main.js 升级，并与其依赖的文件一起替换和回滚', en: 'The server upgrade command accepts a built main.js directly and replaces or rolls it back together with the files it depends on' },
+      { zh: '随包的 ama 升到 0.26.1：单文件更小、启动更快，长会话更省内存', en: 'The bundled ama moves to 0.26.1: a smaller single file, faster startup and less memory in long sessions' },
+    ],
+  },
+  {
     version: '0.26.0',
     date: '2026-12-06',
     title: { zh: '派出去的 Agent 会提问了，投递没送达也会告诉你', en: 'Dispatched agents can ask questions, and you hear about deliveries that never landed' },
