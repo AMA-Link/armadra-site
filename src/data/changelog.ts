@@ -13,6 +13,22 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.27.0',
+    date: '2026-12-10',
+    title: { zh: '多个 Agent 协作更可靠：交付有要求、有校验，结果能汇合', en: 'More reliable multi-agent work: delivery requirements, checks and integration' },
+    items: [
+      { zh: '派活时可以写明交付要求和文件归属，并行写代码的 Agent 默认各用独立的工作树，互不踩文件', en: 'Dispatch can state delivery requirements and file ownership, and parallel writers get their own worktree by default so they stop overwriting each other' },
+      { zh: '交付会被校验：没提交、没汇报的结果会被退回，成员没汇报就结束时会提醒并转给人处理', en: 'Deliveries are checked: results that are uncommitted or unreported are sent back, and a member that ends without reporting is reminded and then handed to a person' },
+      { zh: '额度用尽、被限流或没登录时能看到原因，协调者可以在原会话上换个模型继续，不必重发任务', en: 'When a quota runs out, a rate limit hits or a sign-in is missing, the reason is shown and the coordinator can switch the same session to another model without resending the task' },
+      { zh: '成员的结论可以按编号引用，不用复述；一键汇合把各成员的分支合进集成分支，冲突会交回给对应成员，并可运行检查命令', en: 'Conclusions can be referenced by number instead of restated; one-step integration merges member branches into an integration branch, hands conflicts back to the member and can run a check command' },
+      { zh: '成员可以带帮手（只验证或可写），也可以从另一个节点的上下文分叉出新节点；工作流步骤同样支持交付要求与汇合', en: 'Members can bring helpers (verify-only or writing) and fork a new node from another node\'s context; workflow steps support delivery requirements and integration too' },
+      { zh: '会话界面改版：无框的时间线、右对齐的用户气泡、回合改动卡、更贴合状态的输入框占位；工作流运行可以切换为流程图', en: 'Session interface revamp: a frameless timeline, right-aligned user bubbles, a per-turn change card, state-aware composer placeholders; workflow runs can switch to a flow chart' },
+      { zh: '终端里的审批卡答复后没被看到生效时，手机和桌面会推送提醒；能力按节点当前驱动判定，ACP 驱动的节点不再无故丢失通道', en: 'When an answer to a terminal approval card is not seen to take effect, phone and desktop get a push reminder; capabilities follow the node\'s current driver, so ACP-driven nodes no longer lose their channel for no reason' },
+      { zh: '修复 Windows 安装包在取不到下载目录时无法启动的问题', en: 'Fixed the Windows installer failing to start when the downloads folder cannot be resolved' },
+      { zh: '随包的 ama 升到 0.27.0：任务工具能透传交付、帮手与分叉字段，额度与限流错误带上明确类别', en: 'The bundled ama moves to 0.27.0: the task tool passes delivery, helper and fork fields through, and quota and rate-limit errors carry a clear kind' },
+    ],
+  },
+  {
     version: '0.26.1',
     date: '2026-12-08',
     title: { zh: '更轻更快：安装包变小，启动和空闲都更省', en: 'Lighter and faster: smaller downloads, leaner startup and idle' },
