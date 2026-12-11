@@ -13,6 +13,21 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.28.0',
+    date: '2026-12-11',
+    title: { zh: '更多 Agent 可用，也能把 Agent 派到另一台电脑上', en: 'More agents to choose from, and agents can run on another computer' },
+    items: [
+      { zh: '新增 Agent 目录：Gemini CLI、Qwen Code、Cursor、Kimi Code、Kilo、Cline、Droid、Goose 以预览形式接入，可在设置里安装、登录和开关', en: 'A new agent catalog: Gemini CLI, Qwen Code, Cursor, Kimi Code, Kilo, Cline, Droid and Goose join as previews that can be installed, signed in and switched on in settings' },
+      { zh: '可以自定义走 ACP 的 Agent，只需填写命令、参数和环境变量', en: 'Custom ACP agents can be added with just a command, arguments and environment variables' },
+      { zh: '派活前会先检查 Agent 是否已安装、已登录、额度是否够用，不可用时当场说明原因并推荐替代', en: 'Before dispatching, agents are checked for install, sign-in and quota; if one is unavailable the reason is shown with suggested alternatives' },
+      { zh: '配对的其他电脑可以用作执行主机：在画布上选「在某台机器上」新建终端或 Agent，终端、审批与会话都在那台电脑上运行', en: 'Other paired computers can serve as execution hosts: pick "On <machine>" on the canvas to open a terminal or agent there, with terminals, approvals and sessions running on that computer' },
+      { zh: '协调者可以把成员派到另一台电脑，执行前核对那边的仓库是否就绪；对方离线时任务排队，重新连上后按顺序补发', en: 'Coordinators can dispatch members to another computer after checking the repository there is ready; while it is offline work is queued and delivered in order once it reconnects' },
+      { zh: '设置里的「SSH」改为「机器」，分本机、SSH 主机和我的其他电脑三组；跨机器执行默认关闭，需要两端都打开', en: 'The "SSH" settings page becomes "Machines", grouped as this computer, SSH hosts and my other computers; cross-machine execution is off by default and must be enabled on both sides' },
+      { zh: '分派面板能看到成员换过的模型、更早的报告，并可切换为流程图；工作流模板编辑器支持交付要求与汇合', en: 'The dispatch drawer shows model changes and earlier reports and can switch to a flow chart; the workflow template editor supports delivery requirements and integration' },
+      { zh: '随包的 ama 升到 0.28.0：项目里的工作流文件可以写交付要求与汇合，任务工具可以指定在哪台机器上运行', en: 'The bundled ama moves to 0.28.0: project workflow files can declare delivery requirements and integration, and the task tool can choose which machine runs it' },
+    ],
+  },
+  {
     version: '0.27.0',
     date: '2026-12-10',
     title: { zh: '多个 Agent 协作更可靠：交付有要求、有校验，结果能汇合', en: 'More reliable multi-agent work: delivery requirements, checks and integration' },
