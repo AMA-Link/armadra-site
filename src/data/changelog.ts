@@ -13,6 +13,14 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.28.2',
+    date: '2026-12-14',
+    title: { zh: 'ACP 子 Agent 能收到第一条任务', en: 'ACP child agents receive their first task' },
+    items: [
+      { zh: '派发或 open-agent 建出的 ACP 子 Agent 现在能收到第一条任务，派发方不再卡在等待子任务', en: 'ACP child agents created by dispatch or open-agent now receive their first task, so the dispatcher no longer waits on them forever' },
+    ],
+  },
+  {
     version: '0.28.1',
     date: '2026-12-12',
     title: { zh: '会话可选工作空间，内容能选中复制', en: 'Sessions can pick a workspace, and content can be selected and copied' },
