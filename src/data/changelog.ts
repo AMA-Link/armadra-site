@@ -13,6 +13,16 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.28.1',
+    date: '2026-12-12',
+    title: { zh: '会话可选工作空间，内容能选中复制', en: 'Sessions can pick a workspace, and content can be selected and copied' },
+    items: [
+      { zh: '会话页新建会话时可以选择工作空间，会话列表和详情会显示它属于哪个工作空间', en: 'New sessions on the sessions page can pick a workspace, and the session list and detail show which workspace each belongs to' },
+      { zh: '画布卡片里的文字可以选中复制，⌘C / ⌘X 和右键「复制文字」都能用；桌面窗口新增右键菜单，可复制、粘贴和全选', en: 'Text in canvas cards can be selected and copied with Cmd+C / Cmd+X or "Copy text" in the context menu; the desktop window gains a context menu for copy, paste and select all' },
+      { zh: 'Codex 使用自带目录里没有的模型时，自动补全上下文窗口、推理档位等模型信息，可在用量页关闭', en: 'When Codex uses a model missing from its own catalog, model details such as the context window and reasoning levels are filled in automatically; this can be turned off on the usage page' },
+    ],
+  },
+  {
     version: '0.28.0',
     date: '2026-12-11',
     title: { zh: '更多 Agent 可用，也能把 Agent 派到另一台电脑上', en: 'More agents to choose from, and agents can run on another computer' },
