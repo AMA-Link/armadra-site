@@ -13,6 +13,14 @@ export interface Release {
 
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '0.29.0',
+    date: '2026-12-15',
+    title: { zh: '只保留终端模式', en: 'Terminal mode only' },
+    items: [
+      { zh: '暂时只保留终端模式，会话页与 ACP 会话视图隐藏；新建的 Agent 节点都是终端', en: 'Terminal mode only for now: the session page and the ACP session view are hidden, and new agent nodes are always terminals' },
+    ],
+  },
+  {
     version: '0.28.2',
     date: '2026-12-14',
     title: { zh: 'ACP 子 Agent 能收到第一条任务', en: 'ACP child agents receive their first task' },
